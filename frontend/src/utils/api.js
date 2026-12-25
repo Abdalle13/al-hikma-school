@@ -24,18 +24,34 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// if a real session expires, clear it and send the user to login.
-// a 401 with no token is just a public page hitting a guarded route, ignore it.
-// also retry once via direct Vercel API if same-origin /api proxy fails on network/DNS
+// Retry against direct Vercel API if /api proxy returns HTML (SPA fallback), 404, or network error
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    const config = response?.config;
+    const isHtmlFallback =
+      typeof response?.data === "string" &&
+      response.data.trim().toLowerCase().startsWith("<!doctype");
+
+    if (
+      import.meta.env.PROD &&
+      isHtmlFallback &&
+      config &&
+      !config._retriedDirect &&
+      config.baseURL === "/api"
+    ) {
+      config._retriedDirect = true;
+      config.baseURL = FALLBACK_API_URL;
+      return api.request(config);
+    }
+    return response;
+  },
   async (error) => {
     const config = error?.config;
     if (
       import.meta.env.PROD &&
       config &&
       !config._retriedDirect &&
-      !error.response &&
+      (!error.response || error.response.status === 404) &&
       config.baseURL === "/api"
     ) {
       config._retriedDirect = true;

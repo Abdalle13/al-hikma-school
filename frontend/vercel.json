@@ -1,5 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "https://al-hikma-school-o2h3.vercel.app/api/$1" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
 }
