@@ -115,10 +115,10 @@ export function PublicFooter() {
           <p>
             Built by{" "}
             <a
-              href="https://github.com/Abdalle13"
+              href="https://abdalle-portfolio.netlify.app"
               target="_blank"
               rel="noreferrer"
-              className="font-semibold text-fg transition-colors hover:text-primary"
+              className="font-semibold text-primary transition-colors hover:underline"
             >
               Abdalle Hussein
             </a>

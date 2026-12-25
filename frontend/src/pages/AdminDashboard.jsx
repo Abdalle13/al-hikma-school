@@ -29,25 +29,26 @@ import api from "../utils/api.js";
 import { formatCurrency } from "../utils/formatter.js";
 import { greeting } from "../utils/greeting.js";
 
-function HorizontalStatCard({ label, value, icon: Icon, hint, tone = "primary" }) {
+function HorizontalStatCard({ label, value, icon: Icon, hint, tone = "primary", to }) {
   const tones = {
     primary: "bg-primary/10 text-primary",
     indigo: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400",
     emerald: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
     amber: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
   };
-  return (
-    <div className="flex items-center gap-4 rounded-2xl border border-border bg-surface p-4 sm:p-5 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover">
-      <div className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl ${tones[tone] || tones.primary}`}>
-        <Icon className="h-6 w-6" />
+  const card = (
+    <div className="flex items-center gap-3.5 rounded-2xl border border-border bg-surface p-4 sm:p-5 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover h-full">
+      <div className={`grid h-11 w-11 sm:h-12 sm:w-12 shrink-0 place-items-center rounded-xl ${tones[tone] || tones.primary}`}>
+        <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="text-xs font-medium uppercase tracking-wider text-muted truncate">{label}</p>
-        <p className="mt-0.5 font-heading text-2xl font-bold tracking-tight text-fg tabular-nums">{value}</p>
+        <p className="text-[11px] font-medium uppercase tracking-wider text-muted truncate">{label}</p>
+        <p className="mt-0.5 font-heading text-xl sm:text-2xl font-bold tracking-tight text-fg tabular-nums">{value}</p>
         {hint && <p className="mt-0.5 text-xs text-muted truncate">{hint}</p>}
       </div>
     </div>
   );
+  return to ? <Link to={to} className="block h-full">{card}</Link> : card;
 }
 
 function ChartCard({ title, description, badge, children }) {
@@ -162,7 +163,7 @@ export default function AdminDashboard() {
   return (
     <div className="space-y-7">
       {/* Executive Welcome Banner */}
-      <div className="relative overflow-hidden rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 via-surface to-surface p-6 shadow-sm sm:p-8">
+      <div className="relative overflow-hidden rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-7">
         <div className="relative z-10 flex flex-wrap items-center justify-between gap-6">
           <div className="max-w-xl">
             <h1 className="font-heading text-2xl font-bold tracking-tight text-fg sm:text-3xl">
@@ -236,13 +237,14 @@ export default function AdminDashboard() {
       ) : (
         <div className="space-y-7">
           {/* Main Horizontal KPI Row ("Jiif" cards) */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             <HorizontalStatCard
               label="Enrolled Students"
               value={overview.students ?? 0}
               icon={Users}
               tone="primary"
               hint={enrolment.totalEnrolled ? `${enrolment.totalEnrolled} active enrolment` : "No active students"}
+              to="/admin/students"
             />
             <HorizontalStatCard
               label="Teaching Faculty"
@@ -250,6 +252,7 @@ export default function AdminDashboard() {
               icon={Briefcase}
               tone="indigo"
               hint={overview.classes ? `Across ${overview.classes} class sections` : undefined}
+              to="/admin/staff"
             />
             <HorizontalStatCard
               label="Fee Collection"
@@ -257,6 +260,7 @@ export default function AdminDashboard() {
               icon={Wallet}
               tone="amber"
               hint={overview.outstanding != null ? `${money(overview.outstanding)} outstanding` : undefined}
+              to="/admin/fees"
             />
             <HorizontalStatCard
               label="Attendance Rate"
@@ -264,6 +268,7 @@ export default function AdminDashboard() {
               icon={ClipboardCheck}
               tone="emerald"
               hint={attendance.totalRecords ? `${attendance.totalRecords} total entries recorded` : "No records yet"}
+              to="/admin/attendance"
             />
           </div>
 

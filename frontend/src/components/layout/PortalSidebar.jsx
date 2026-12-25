@@ -186,7 +186,7 @@ export function PortalSidebar({ role = "admin", basePath = "/admin", onNavigate 
         )}
       </nav>
 
-      <div className="border-t border-border p-3">
+      <div className="border-t border-border p-3 space-y-2">
         <button
           type="button"
           onClick={() => dispatch(logout())}
@@ -195,6 +195,17 @@ export function PortalSidebar({ role = "admin", basePath = "/admin", onNavigate 
           <LogOut className="h-4 w-4 shrink-0" />
           Log out
         </button>
+        <p className="text-center text-[11px] text-muted">
+          Built by{" "}
+          <a
+            href="https://abdalle-portfolio.netlify.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-primary hover:underline"
+          >
+            Abdalle Hussein
+          </a>
+        </p>
       </div>
     </div>
   );
