@@ -39,6 +39,7 @@ const AdminFeesPage = lazy(() => import("./pages/AdminFeesPage.jsx"));
 const AdminTimetablePage = lazy(() => import("./pages/AdminTimetablePage.jsx"));
 const AdminAnnouncementsPage = lazy(() => import("./pages/AdminAnnouncementsPage.jsx"));
 const AdminReportsPage = lazy(() => import("./pages/AdminReportsPage.jsx"));
+const AdminSettingsPage = lazy(() => import("./pages/AdminSettingsPage.jsx"));
 const TeacherDashboard = lazy(() => import("./pages/TeacherDashboard.jsx"));
 const TeacherAttendancePage = lazy(() => import("./pages/TeacherAttendancePage.jsx"));
 const TeacherExamsPage = lazy(() => import("./pages/TeacherExamsPage.jsx"));
@@ -131,6 +132,7 @@ export default function App() {
               <Route path="timetable" element={<AdminTimetablePage />} />
               <Route path="announcements" element={<AdminAnnouncementsPage />} />
               <Route path="reports" element={<AdminReportsPage />} />
+              <Route path="settings" element={<AdminSettingsPage />} />
             </Route>
           </Route>
           <Route element={<RoleRoute allow={["Teacher"]} />}>

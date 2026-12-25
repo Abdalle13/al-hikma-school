@@ -15,6 +15,7 @@ import {
   Megaphone,
   FileText,
   BarChart3,
+  Settings,
   LogOut,
 } from "lucide-react";
 import { cn } from "../../utils/formatter.js";
@@ -61,6 +62,7 @@ const adminNavSections = [
       { label: "Fees", icon: Wallet, to: "/admin/fees" },
       { label: "Announcements", icon: Megaphone, to: "/admin/announcements" },
       { label: "Reports", icon: BarChart3, to: "/admin/reports" },
+      { label: "Settings", icon: Settings, to: "/admin/settings" },
     ],
   },
 ];
